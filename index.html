@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Petualangan Kancil – Bahasa Arab Kelas 1</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:Fredoka,'Trebuchet MS',sans-serif;background:linear-gradient(#7fd3ff,#d6f3ff 60%,#b6e8a0);color:#2b3a55;min-height:100vh;background-attachment:fixed}
+.ar{font-family:'Noto Naskh Arabic','Amiri',serif;font-weight:700;font-size:1.35em;direction:rtl;unicode-bidi:isolate;color:#7a2f9e;padding:0 .15em}
+.wrap{max-width:900px;margin:0 auto;padding:10px}
+.hide{display:none!important}
+button{font-family:inherit;cursor:pointer}
+.btn{background:linear-gradient(#ffd54a,#ff9f1c);border:3px solid #fff;border-radius:50px;padding:12px 28px;font-size:1.3rem;font-weight:700;color:#5b2d00;box-shadow:0 6px 0 #c76a00,0 10px 18px #0003}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #c76a00}
+.card{background:#fff;border-radius:24px;box-shadow:0 8px 24px #0002;padding:18px;border:4px solid #fff}
+#start{text-align:center}
+#start h1{font-size:clamp(1.6rem,6vw,2.6rem);margin:6px 0;color:#e8590c;text-shadow:2px 2px 0 #fff}
+#start input{width:100%;font:inherit;font-size:1.2rem;padding:10px 14px;margin:6px 0;border:3px solid #9bd;border-radius:14px}
+.hud{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;align-items:center;background:#fff9;border-radius:18px;padding:6px 12px;font-weight:600;font-size:.95rem}
+.hud b{color:#e8590c}.hearts{font-size:1.3rem;letter-spacing:2px}
+.scene{position:relative;height:300px;overflow:hidden;border-radius:22px;margin:8px 0;border:4px solid #fff;box-shadow:0 8px 20px #0003;background:linear-gradient(#59c3ff,#bdeaff 55%,#8fdcff 55%)}
+.sun{position:absolute;right:30px;top:18px;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff9c4,#ffd600 60%,#ff9800);box-shadow:0 0 40px #ffe082}
+.cloud{position:absolute;font-size:3rem;opacity:.9;animation:drift 40s linear infinite}
+@keyframes drift{from{transform:translateX(-80px)}to{transform:translateX(1000px)}}
+.hills{position:absolute;left:0;right:0;bottom:70px;height:90px;background:radial-gradient(ellipse at 20% 100%,#6cc36a 40%,#0000 41%),radial-gradient(ellipse at 70% 100%,#58b35c 45%,#0000 46%)}
+.track{position:absolute;left:0;top:0;bottom:0;width:7400px;transition:transform .8s ease-in-out}
+.water{position:absolute;left:0;right:0;bottom:0;height:130px;background:linear-gradient(#35b6e8,#0e6fb5);z-index:1}
+.wave{position:absolute;left:0;right:0;bottom:0;height:52px;z-index:3;background:linear-gradient(#4fc3f7cc,#0277bdcc);border-top:3px solid #ffffffaa;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(3px)}}
+.croc{position:absolute;bottom:30px;width:120px;height:80px;z-index:2;animation:bob 2.4s ease-in-out infinite}
+.croc .open{opacity:0;transition:.15s}.croc.eat .open{opacity:1}.croc.eat{animation:chomp .5s 2}
+@keyframes chomp{50%{transform:scale(1.18) translateY(-8px)}}
+.bank{position:absolute;bottom:0;height:78px;z-index:4;background:linear-gradient(#7ddc5a 0 22px,#a8703a 22px);border-radius:22px 22px 0 0;font-size:2.4rem;text-align:center}
+.kancil{position:absolute;bottom:70px;width:64px;height:84px;z-index:5;transition:left .65s linear;margin-left:-32px}
+.kancil svg{width:100%;height:100%;display:block;filter:drop-shadow(0 6px 4px #0004)}
+.kancil.hop svg{animation:hop .65s ease-out}
+@keyframes hop{0%{transform:translateY(0)}45%{transform:translateY(-70px) rotate(-8deg)}100%{transform:translateY(0)}}
+.kancil.gone{opacity:0;transform:scale(.2)}
+.kancil.dance svg{animation:dance .5s ease-in-out infinite}
+@keyframes dance{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-55px) rotate(8deg) scale(1.08)}}
+.pop{position:absolute;z-index:6;font-size:1.6rem;font-weight:700;color:#fff;background:#e53935;border-radius:20px;padding:2px 12px;animation:up 1s forwards}
+@keyframes up{to{transform:translateY(-40px);opacity:0}}
+.qbox{min-height:210px}
+.badge{display:inline-block;background:#7c4dff;color:#fff;border-radius:20px;padding:2px 14px;font-size:.85rem;margin-bottom:6px}
+.qt{white-space:pre-line;font-size:1.45rem;font-weight:600;margin:6px 0 12px;line-height:1.7}
+.opts{display:grid;gap:10px}
+.opt{font:inherit;font-size:1.25rem;background:linear-gradient(#fff,#e8f4ff);border:3px solid #7fc1ff;border-radius:16px;padding:10px 16px;text-align:left;box-shadow:0 4px 0 #7fc1ff}
+.opt:hover{background:#fff3c4}.opt:disabled{opacity:.85}
+.opt.sel{background:#fff3c4;border-color:#ffb300}.opt.good{background:#b9f6ca!important;border-color:#2e7d32}.opt.bad{background:#ffcdd2!important;border-color:#c62828}
+.tf{grid-template-columns:1fr 1fr}.tf .opt{text-align:center;font-size:1.6rem}
+.ans{width:100%;font:inherit;font-size:1.5rem;padding:10px 14px;border:3px solid #7fc1ff;border-radius:14px;margin-bottom:8px}
+.kb{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-bottom:10px;direction:rtl}
+.kb button{font-family:'Noto Naskh Arabic',serif;font-size:1.5rem;min-width:40px;height:44px;border-radius:10px;border:2px solid #b39ddb;background:#f3e5ff;font-weight:700}
+.mb{position:relative;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:6px 0;touch-action:none}
+.lc,.op{position:relative;background:#fff3c4;border:3px solid #ffb300;border-radius:16px;padding:12px 18px;font-size:1.2rem;font-weight:600;user-select:none}
+.lc{font-size:1.5rem;cursor:grab}.lc.arm{background:#ffe082}
+.rc{display:grid;gap:8px;min-width:46%}.op{background:#e3f2fd;border-color:#42a5f5;cursor:pointer;padding-left:30px}
+.dot{position:absolute;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:#e8590c;border:2px solid #fff}
+.lc .dot{right:-10px}.op .dot{left:-10px}
+#ln{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.fb{font-size:1.3rem;font-weight:700;text-align:center;margin-top:10px;min-height:1.6em}
+.ok{color:#2e7d32}.no{color:#c62828}
+.ovl{position:fixed;inset:0;background:#0007;display:flex;align-items:center;justify-content:center;z-index:50;text-align:center}
+.ovl .card{font-size:1.8rem;font-weight:700;color:#e8590c;padding:30px 44px}
+#end{text-align:center}
+#cert{margin:14px auto;background:#fffdf0;border:10px double #c9a227;padding:26px 20px;text-align:center;color:#3b2a00}
+#cert h2{font-size:clamp(1.5rem,5vw,2.4rem);margin:0;color:#b8860b;letter-spacing:2px}
+#cert .nm{font-size:clamp(1.6rem,6vw,2.6rem);font-weight:700;border-bottom:3px dotted #b8860b;display:inline-block;padding:0 24px;margin:8px 0;color:#7a2f9e}
+.conf{position:fixed;top:-20px;font-size:1.6rem;z-index:60;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media print{@page{size:landscape;margin:10mm}body{background:#fff}.wrap>*:not(#end),#end>*:not(#cert){display:none!important}#cert{margin:0;border-width:12px}.conf{display:none}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<radialGradient id="gc" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#9be564"/><stop offset=".6" stop-color="#43a047"/><stop offset="1" stop-color="#1b5e20"/></radialGradient>
+<radialGradient id="gk" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#e0a46a"/><stop offset=".6" stop-color="#b9772f"/><stop offset="1" stop-color="#6d3f12"/></radialGradient>
+<symbol id="croc" viewBox="0 0 120 80"><ellipse cx="60" cy="56" rx="54" ry="24" fill="url(#gc)"/><circle cx="34" cy="26" r="15" fill="url(#gc)"/><circle cx="86" cy="26" r="15" fill="url(#gc)"/><circle cx="34" cy="25" r="9" fill="#fff"/><circle cx="86" cy="25" r="9" fill="#fff"/><circle cx="36" cy="26" r="5" fill="#222"/><circle cx="84" cy="26" r="5" fill="#222"/><circle cx="31" cy="22" r="2" fill="#fff"/><circle cx="81" cy="22" r="2" fill="#fff"/><ellipse cx="60" cy="38" rx="26" ry="8" fill="#7ccf5a" opacity=".6"/><circle cx="52" cy="40" r="2" fill="#1b5e20"/><circle cx="68" cy="40" r="2" fill="#1b5e20"/><path d="M22 58Q60 78 98 58" stroke="#144d18" stroke-width="3" fill="none"/><g class="open"><ellipse cx="60" cy="54" rx="40" ry="20" fill="#7b1d1d"/><path d="M26 48l6 12 6-12 6 12 6-12 6 12 6-12 6 12 6-12 6 12 6-12 6 12 6-12z" fill="#fff"/><ellipse cx="60" cy="64" rx="18" ry="6" fill="#ff7a8a"/></g></symbol>
+<symbol id="kancil" viewBox="0 0 70 90"><ellipse cx="50" cy="56" rx="6" ry="4" fill="#fff"/><ellipse cx="34" cy="62" rx="22" ry="19" fill="url(#gk)"/><ellipse cx="34" cy="68" rx="13" ry="12" fill="#fff3e0"/><rect x="18" y="74" width="7" height="12" rx="3" fill="#6d3f12"/><rect x="43" y="74" width="7" height="12" rx="3" fill="#6d3f12"/><ellipse cx="15" cy="14" rx="7" ry="14" transform="rotate(-20 15 14)" fill="url(#gk)"/><ellipse cx="53" cy="14" rx="7" ry="14" transform="rotate(20 53 14)" fill="url(#gk)"/><ellipse cx="15" cy="15" rx="3.5" ry="9" transform="rotate(-20 15 15)" fill="#ffb4a2"/><ellipse cx="53" cy="15" rx="3.5" ry="9" transform="rotate(20 53 15)" fill="#ffb4a2"/><circle cx="34" cy="36" r="20" fill="url(#gk)"/><ellipse cx="34" cy="44" rx="11" ry="8" fill="#fff3e0"/><circle cx="26" cy="33" r="7" fill="#fff"/><circle cx="43" cy="33" r="7" fill="#fff"/><circle cx="27" cy="34" r="4.2" fill="#222"/><circle cx="42" cy="34" r="4.2" fill="#222"/><circle cx="25.5" cy="32" r="1.6" fill="#fff"/><circle cx="40.5" cy="32" r="1.6" fill="#fff"/><ellipse cx="34" cy="42" rx="3.5" ry="2.5" fill="#3e2723"/><path d="M29 47q5 4 10 0" stroke="#3e2723" stroke-width="1.8" fill="none"/><circle cx="19" cy="42" r="3" fill="#ff8a80" opacity=".6"/><circle cx="49" cy="42" r="3" fill="#ff8a80" opacity=".6"/></symbol>
+</defs></svg>
+
+<div class="wrap">
+<section id="start" class="card"><div style="font-size:3rem">🦌🐊🐊🐊</div>
+<h1>Petualangan Kancil</h1><div style="font-size:1.2rem;font-weight:600">Bahasa Arab Kelas 1 • <span class="ar">أَنَا، أُسْرَتِي، هِوَايَتِي</span></div>
+<p>Jawab soal dengan benar agar Kancil bisa melompat ke buaya berikutnya. Kamu punya 5 nyawa ❤️</p>
+<input id="nm" placeholder="Nama kamu" maxlength="40"><input id="kl" placeholder="Kelas (contoh: 1A)" maxlength="10">
+<div id="err" class="no"></div><button class="btn" id="go">▶ Mulai Main</button></section>
+
+<section id="game" class="hide">
+<div class="hud"><span>👦 <b id="hN"></b> • Kelas <b id="hK"></b></span><span id="hL"></span><span>Soal <b id="hQ">1</b>/50</span><span>⭐ <b id="hS">0</b></span><span class="hearts" id="hH"></span></div>
+<div class="scene" id="scene"><div class="sun"></div><span class="cloud" style="top:20px;left:0">☁️</span><span class="cloud" style="top:60px;left:-300px;animation-delay:-15s">☁️</span><div class="hills"></div>
+<div class="track" id="track"><div class="water"></div><div class="bank" style="left:-400px;width:550px">🌴</div><div class="bank" id="endBank" style="width:600px">🏡🌳🚩</div><div class="wave"></div><div class="kancil" id="k"><svg><use href="#kancil"/></svg></div></div></div>
+<div class="card qbox" id="qb"></div></section>
+
+<section id="end" class="hide"><div class="card" id="endCard"></div>
+<div id="cert" class="hide"><div style="font-size:2rem">🏆🌟🏆</div><h2>SERTIFIKAT PENGHARGAAN</h2><p>Diberikan kepada:</p><div class="nm" id="cN"></div><p style="font-size:1.2rem">Kelas <b id="cK"></b></p>
+<p style="font-size:1.15rem">telah berhasil membantu Kancil menyeberangi sungai dan menyelesaikan<br><b>Ulangan Bahasa Arab Kelas 1</b><br>(Perkenalan, Keluargaku, dan Hobiku)<br>dengan skor total</p><div style="font-size:3rem;font-weight:700;color:#e8590c" id="cS"></div>
+<p class="ar" style="font-size:1.8rem">بَارَكَ اللّٰهُ فِيكَ</p><p id="cD"></p><div style="font-size:2rem">🦌 ⭐ 🦌</div></div>
+<div style="text-align:center;margin-top:10px"><button class="btn hide" id="pr">🖨️ Cetak Sertifikat</button> <button class="btn" id="again">🔄 Main Lagi</button></div></section>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let AC;const ac=()=>AC||(AC=new(window.AudioContext||window.webkitAudioContext)());
+function tn(f,t,d,ty='sine',v=.25,f2){try{const c=ac(),o=c.createOscillator(),g=c.createGain(),T=c.currentTime+t;o.type=ty;o.frequency.setValueAtTime(f,T);if(f2)o.frequency.exponentialRampToValueAtTime(f2,T+d);g.gain.setValueAtTime(v,T);g.gain.exponentialRampToValueAtTime(.001,T+d);o.connect(g);g.connect(c.destination);o.start(T);o.stop(T+d+.02)}catch(e){}}
+const SFX={ok(){[523,659,784,1047].forEach((f,i)=>tn(f,i*.09,.22,'triangle'))},no(){tn(330,0,.35,'sawtooth',.2,110);tn(220,.28,.4,'square',.15,80)},hop(){tn(300,0,.22,'sine',.2,750)},lv(){[392,523,659,784,1047].forEach((f,i)=>tn(f,i*.1,.25,'triangle'))},
+win(){[523,523,523,659,784,784,659,784,1047,1047,1175,1319,1568].forEach((f,i)=>tn(f,i*.16,.3,'triangle',.28));[262,330,392,523].forEach(f=>tn(f,2.1,1,'sine',.2))}};
+
+/* ===== BANK SOAL (dari file ULANGAN_BAHASA_ARAB_KELAS_1_SD.docx) ===== */
+const PG=[
+[1,'Perhatikan ungkapan berikut!\nمَا هِوَايَتُكَ؟\nArti ungkapan tersebut adalah ....',['Siapa namamu?','Apa hobimu?','Siapa keluargamu?'],1],
+[2,'Kata tunjuk bahasa Arab untuk menunjukkan benda laki-laki (mudzakkar) yang dekat adalah ....',['هَذَا','هَذِهِ','تِلْكَ'],0],
+[1,'Bahasa Arab dari kata "kamu (laki-laki)" adalah ....',['أَنَا','أَنْتَ','نَحْنُ'],1],
+[1,'Arti kata هِيَ (hiya) adalah ....',['Dia perempuan','Dia laki-laki','Saya'],0],
+[1,'Bahasa Arab dari kegiatan "membaca" adalah ....',['رَسْمٌ','قِرَاءَةٌ','سِبَاحَةٌ'],1],
+[1,'Bahasa Arab dari "kakekku" adalah ....',['جَدِّي','أَبِي','أُمِّي'],0],
+[1,'Arti kata أُمِّي (ummi) adalah ....',['Ayahku','Ibuku','Kakakku'],1],
+[1,'Arti kata هِوَايَتِي (hiwayati) adalah ....',['Keluargaku','Hobiku','Rumahku'],1],
+[1,'Bahasa Arab dari kegiatan "melukis" adalah ....',['رَسْمٌ','طَبْخٌ','قِرَاءَةٌ'],0],
+[1,'Bahasa Arab dari kegiatan "berenang" adalah ....',['سِبَاحَةٌ','قِرَاءَةٌ','طَبْخٌ'],0]];
+const PK=[
+[1,'Berikut ini yang termasuk kosakata tentang hobi adalah ....',['قِرَاءَةٌ','رَسْمٌ','سِبَاحَةٌ','أَبِي'],[0,1,2]],
+[1,'Berikut ini yang termasuk anggota keluarga adalah ....',['أُمِّي','أَبِي','جَدِّي','قِرَاءَةٌ'],[0,1,2]],
+[2,'Pasangan kata bahasa Arab dan artinya yang benar adalah ....',['أُمِّي = Ibuku','أَبِي = Ayahku','جَدِّي = Kakekku','هِوَايَتِي = Keluargaku'],[0,1,2]],
+[2,'Kata ganti orang dalam bahasa Arab adalah ....',['أَنَا','أَنْتَ','أَنْتِ','قِرَاءَةٌ'],[0,1,2]],
+[2,'Pasangan kosakata kegiatan dan artinya yang benar adalah ....',['قِرَاءَةٌ = Membaca','رَسْمٌ = Melukis','سِبَاحَةٌ = Berenang','طَبْخٌ = Tidur'],[0,1,2]],
+[2,'Pernyataan yang benar tentang kosakata keluarga adalah ....',['جَدِّي artinya kakekku.','جَدَّةٌ artinya nenek.','عَمٌّ artinya paman.','عَمَّةٌ artinya bibi.'],[0,1,2,3]],
+[3,'Ali ingin memperkenalkan dirinya kepada teman. Kata bahasa Arab yang dapat digunakan adalah ....',['أَنَا','أَبِي','أُمِّي','أَنْتَ'],[0]],
+[3,'Rina senang membaca dan melukis. Kosakata bahasa Arab yang sesuai dengan hobinya adalah ....',['قِرَاءَةٌ','رَسْمٌ','سِبَاحَةٌ','طَبْخٌ'],[0,1]],
+[4,'Perhatikan pasangan kata berikut!\n1. أَنَا = Saya\n2. هِيَ = Dia perempuan\n3. أَنْتَ = Kamu laki-laki\n4. نَحْنُ = Dia perempuan\nPasangan kata yang benar adalah ....',['Nomor 1','Nomor 2','Nomor 3','Nomor 4'],[0,1,2]],
+[4,'Aisyah senang berenang. Ayahnya senang memasak. Ibunya senang membaca.\nKosakata bahasa Arab yang sesuai dengan cerita tersebut adalah ....',['سِبَاحَةٌ','طَبْخٌ','قِرَاءَةٌ','جَدِّي'],[0,1,2]]];
+const IS=[ // [level, soal, bahasa jawaban, jawaban diterima, jawaban tampil, awalan?]
+[1,'Arti kata أَنَا (ana) adalah ....','id',['saya'],'Saya'],
+[1,'Arti kata ذَلِكَ (dzalika) adalah ....','id',['itu','itu untuk laki-laki','itu untuk laki-laki jauh','itu laki-laki'],'Itu (untuk laki-laki/jauh)'],
+[1,'Arti kata أَبِي (abii) adalah ....','id',['ayahku','ayah'],'Ayahku'],
+[1,'Arti kata جَدَّةٌ (jaddatun) adalah ....','id',['nenek','nenekku'],'Nenek'],
+[1,'Arti kata نَعَمْ (na\'am) adalah ....','id',['ya'],'Ya'],
+[1,'Bahasa Arab dari "kakak perempuan atau saudara perempuan" adalah ....','ar',['أخت','اختي'],'أُخْتٌ'],
+[1,'Bahasa Arab dari "pamanku" adalah ....','ar',['عم','عمي'],'عَمٌّ'],
+[1,'Bahasa Arab dari "bibiku" adalah ....','ar',['عمة','عمتي'],'عَمَّةٌ'],
+[2,'Bahasa Arab dari "keluargaku" adalah ....','ar',['أسرتي'],'أُسْرَتِي'],
+[2,'Bahasa Arab dari "sepak bola" adalah ....','ar',['كرة القدم'],'كُرَةُ الْقَدَمِ']];
+const JD=[[1,'أُمِّي','Ibuku'],[1,'أَبِي','Ayahku'],[1,'جَدِّي','Kakek'],[1,'عَمٌّ','Paman'],[1,'عَمَّةٌ','Bibi'],[2,'هِوَايَتِي','Hobiku'],[2,'أُسْرَتِي','Keluargaku'],[2,'قِرَاءَةٌ','Membaca'],[2,'رَسْمٌ','Melukis'],[2,'سِبَاحَةٌ','Berenang']];
+const BS=[[1,'أَنَا artinya saya.',1],[1,'أُمِّي artinya ayahku.',0],[2,'هِيَ artinya dia perempuan.',1],[2,'نَعَمْ artinya tidak.',0],[2,'جَدِّي artinya kakekku.',1],[2,'قِرَاءَةٌ artinya membaca.',1],[3,'Jika kita ingin mengatakan "hobiku", kita dapat menggunakan kata هِوَايَتِي.',1],[3,'Jika ingin mengatakan "keluargaku", kita menggunakan kata أُسْرَتِي.',1],[4,'Ahmad mengatakan أَنَا untuk memperkenalkan dirinya. Penggunaan kata tersebut sudah benar.',1],[4,'Fatimah senang berenang. Ia menggunakan kata قِرَاءَةٌ untuk menyebut hobinya. Penggunaan kata tersebut sudah benar.',0]];
+const N=50,LB=[26,42,46],lvOf=q=>LB.filter(b=>q>=b).length;
+const LV=['Level 1 • Sangat Mudah 🌱','Level 2 • Mudah 🌼','Level 3 • Sedang 🔥','Level 4 • Sulit 🏆'],X0=190,DX=125;
+
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const fmt=t=>t.replace(/[\u0600-\u06FF]+(?:\s+[\u0600-\u06FF]+)*/g,m=>`<span class="ar">${m}</span>`);
+const nz=(s,ar)=>{s=s.replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[.,!?؟"…]/g,'').replace(/\s+/g,' ').trim().toLowerCase();return ar?s.split(' ').map(w=>w.replace(/^ال/,'')).join(' '):s};
+let S;const nl=()=>Math.round(S.pts/60*100);
+function build(){const L=[[],[],[],[]];
+PG.forEach(([l,t,o,a])=>{const c=o[a],op=sh(o);L[l-1].push({t:'pg',q:t,o:op,a:op.indexOf(c)})});
+PK.forEach(([l,t,o,a])=>{const op=sh(o.map((x,i)=>[x,i]));L[l-1].push({t:'pk',q:t,o:op.map(x=>x[0]),a:op.map((x,j)=>a.includes(x[1])?j:-1).filter(j=>j>=0)})});
+IS.forEach(([l,t,lg,ans,show,pre])=>L[l-1].push({t:'is',q:t,lg,ans,show,pre}));
+JD.forEach(([l,a,b])=>L[l-1].push({t:'jd',q:a,a:b,o:sh([b,...sh(JD.filter(x=>x[2]!==b).map(x=>x[2])).slice(0,3)])}));
+BS.forEach(([l,t,v])=>L[l-1].push({t:'bs',q:t,v}));
+return L.flatMap(sh)}
+const xp=p=>p<0?80:p>=N?X0+N*DX+60:X0+p*DX;
+function mkWorld(){const tr=$('#track');tr.querySelectorAll('.croc').forEach(e=>e.remove());
+for(let i=0;i<N;i++){const d=document.createElement('div');d.className='croc';d.id='c'+i;d.style.left=(X0+i*DX-60)+'px';d.style.animationDelay=(-i*.3)+'s';d.innerHTML='<svg width="120" height="80"><use href="#croc"/></svg>';tr.appendChild(d)}
+$('#endBank').style.left=(X0+N*DX-40)+'px'}
+function cam(p){const w=$('#scene').clientWidth,tx=Math.max(0,Math.min(xp(p)-w*.3,7400-w));$('#track').style.transform=`translateX(${-tx}px)`}
+function place(p){const k=$('#k');k.style.left=xp(p)+'px';cam(p)}
+async function hop(p){const k=$('#k');SFX.hop();k.classList.add('hop');place(p);await sleep(700);k.classList.remove('hop')}
+function hud(){$('#hN').textContent=S.name;$('#hK').textContent=S.cls;$('#hL').textContent=LV[lvOf(S.qi)];$('#hQ').textContent=Math.min(N,S.qi+1);$('#hS').textContent=nl();$('#hH').textContent='❤️'.repeat(S.lives)+'🖤'.repeat(5-S.lives)}
+function show(id){['start','game','end'].forEach(x=>$('#'+x).classList.toggle('hide',x!==id))}
+function startGame(){S.list=build();S.qi=0;S.lives=5;S.ok=0;S.pts=0;S.pos=-1;S.busy=false;mkWorld();$('#k').className='kancil';$('#cert').classList.add('hide');place(-1);show('game');hud();ask()}
+
+function ask(){const q=S.list[S.qi],b=$('#qb');S.busy=false;hud();let h='';
+const badge={pg:'📝 Pilihan Ganda',is:'✏️ Isian Singkat',pk:'☑️ Pilihan Ganda Kompleks – pilih SEMUA jawaban yang benar!',jd:'🔗 Menjodohkan – tarik garis ke jawaban yang tepat!',bs:'✅ Benar atau Salah?'}[q.t];
+h=`<span class="badge">${badge}</span><div class="qt">${fmt(q.q)}</div>`;
+if(q.t=='pg'||q.t=='pk')h+=`<div class="opts">${q.o.map((o,i)=>`<button class="opt" data-i="${i}">${'ABCD'[i]}. ${fmt(o)}</button>`).join('')}</div>`;
+if(q.t=='pk')h+=`<div style="text-align:center;margin-top:10px"><button class="btn" id="sub">Jawab ✔</button></div>`;
+if(q.t=='bs')h+=`<div class="opts tf"><button class="opt" data-i="1">✅ Benar</button><button class="opt" data-i="0">❌ Salah</button></div>`;
+if(q.t=='is'){h+=`<input class="ans" id="ai" autocomplete="off" ${q.lg=='ar'?'dir="rtl" placeholder="اكتب الجواب هنا"':'placeholder="Jawab dalam bahasa Indonesia"'}>`;
+if(q.lg=='ar')h+=`<div class="kb">${[...'ابتثجحخدذرزسشصضطظعغفقكلمنهويةءأإؤئىآ'].map(c=>`<button data-c="${c}">${c}</button>`).join('')}<button data-c=" " style="min-width:70px">␣</button><button data-c="⌫">⌫</button></div>`;
+h+=`<div style="text-align:center"><button class="btn" id="sub">Jawab ✔</button></div>`}
+if(q.t=='jd')h+=`<div class="mb" id="mb"><div class="lc" id="lc">${fmt(q.q)}<i class="dot"></i></div><div class="rc">${q.o.map((o,i)=>`<div class="op" data-i="${i}"><i class="dot"></i>${o}</div>`).join('')}</div><svg id="ln"></svg></div>`;
+b.innerHTML=h+'<div class="fb" id="fb"></div>';
+if(q.t=='pg'||q.t=='bs')b.querySelectorAll('.opt').forEach(el=>el.onclick=()=>{const i=+el.dataset.i,ok=q.t=='pg'?i==q.a:i==q.v;b.querySelectorAll('.opt').forEach(x=>x.disabled=true);el.classList.add(ok?'good':'bad');const c=b.querySelector(`.opt[data-i="${q.t=='pg'?q.a:q.v}"]`);c.classList.add('good');done(ok,q.t=='pg'?q.o[q.a]:(q.v?'Benar':'Salah'))});
+if(q.t=='pk'){b.querySelectorAll('.opt').forEach(el=>el.onclick=()=>{if(!S.busy)el.classList.toggle('sel')});$('#sub').onclick=()=>{if(S.busy)return;const sel=[...b.querySelectorAll('.opt')].map(e=>e.classList.contains('sel'));if(!sel.some(x=>x))return;const ok=sel.every((x,i)=>x==q.a.includes(i));b.querySelectorAll('.opt').forEach((e,i)=>{e.disabled=true;e.classList.remove('sel');if(q.a.includes(i))e.classList.add('good');else if(sel[i])e.classList.add('bad')});done(ok,q.a.map(i=>q.o[i]).join(' • '),2)}}
+if(q.t=='is'){const inp=$('#ai'),go=()=>{if(S.busy||!inp.value.trim())return;const u=nz(inp.value,q.lg=='ar'),ok=q.ans.some(a=>q.pre?u.startsWith(nz(a,1)):nz(a,q.lg=='ar')==u);inp.disabled=true;done(ok,q.show)};
+$('#sub').onclick=go;inp.onkeydown=e=>e.key=='Enter'&&go();b.querySelectorAll('.kb button').forEach(k=>k.onclick=()=>{const c=k.dataset.c;inp.value=c=='⌫'?inp.value.slice(0,-1):inp.value+c;inp.focus()})}
+if(q.t=='jd')matching(q)}
+function matching(q){const mb=$('#mb'),lc=$('#lc'),ln=$('#ln');let drag=0,arm=0;
+const pt=el=>{const r=el.querySelector('.dot').getBoundingClientRect(),m=mb.getBoundingClientRect();return[r.left+8-m.left,r.top+8-m.top]};
+const line=(x1,y1,x2,y2,c='#e8590c')=>ln.innerHTML=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="6" stroke-linecap="round"/>`;
+const pick=op=>{if(S.busy)return;const i=+op.dataset.i,ok=q.o[i]==q.a,[a,b]=pt(lc),[c,d]=pt(op);line(a,b,c,d,ok?'#2e7d32':'#c62828');op.style.background=ok?'#b9f6ca':'#ffcdd2';done(ok,q.a)};
+lc.onpointerdown=e=>{if(S.busy)return;drag=1;lc.setPointerCapture(e.pointerId);arm=1;lc.classList.add('arm')};
+lc.onpointermove=e=>{if(!drag)return;const m=mb.getBoundingClientRect(),[a,b]=pt(lc);line(a,b,e.clientX-m.left,e.clientY-m.top)};
+lc.onpointerup=e=>{if(!drag)return;drag=0;const op=document.elementFromPoint(e.clientX,e.clientY)?.closest('.op');if(op)pick(op);else ln.innerHTML=''};
+mb.querySelectorAll('.op').forEach(op=>op.onclick=()=>{if(arm&&!S.busy)pick(op)})}
+
+async function done(ok,ans,w=1){if(S.busy)return;S.busy=true;const fb=$('#fb'),i=S.qi;
+fb.className='fb '+(ok?'ok':'no');fb.innerHTML=ok?'🎉 Benar! Hebat sekali!':`😢 Belum tepat. Jawaban yang benar: ${fmt(ans)}`;
+ok?SFX.ok():SFX.no();await hop(i);S.pos=i;const k=$('#k');
+if(ok){S.ok++;S.pts+=w}else{S.lives--;const c=$('#c'+i);c.classList.add('eat');k.classList.add('gone');const p=document.createElement('div');p.className='pop';p.textContent='Nyam! 🐊';p.style.left=(xp(i)-40)+'px';p.style.bottom='150px';$('#track').appendChild(p);await sleep(1100);p.remove();c.classList.remove('eat');hud();
+if(S.lives<=0)return lose();k.classList.remove('gone')}
+hud();S.qi++;await sleep(ok?1000:1500);
+if(S.qi>=N)return win();
+if(LB.includes(S.qi)){const o=document.createElement('div');o.className='ovl';o.innerHTML=`<div class="card">🎊 Naik ke<br>${LV[lvOf(S.qi)]}</div>`;document.body.appendChild(o);SFX.lv();await sleep(2000);o.remove()}
+ask()}
+function lose(){show('end');$('#endCard').innerHTML=`<div style="font-size:4rem">😿</div><h2>Yah, nyawa Kancil habis!</h2><p style="font-size:1.3rem">Skor kamu: <b>${nl()}</b> dari 100<br>Jangan menyerah, ayo coba lagi!</p>`;$('#pr').classList.add('hide');$('#cert').classList.add('hide')}
+async function win(){await hop(N);const k=$('#k');k.classList.add('dance');SFX.win();confetti();
+await sleep(3500);k.classList.remove('dance');show('end');confetti();const sc=nl();
+$('#endCard').innerHTML=`<div style="font-size:3.5rem">🎉🦌🎉</div><h2>Hore! Kancil sampai di seberang!</h2><p style="font-size:1.3rem">Selamat <b>${S.name}</b>!<br>Jawaban benar: <b>${S.ok}</b> dari 50 • Skor mentah <b>${S.pts}</b>/60 • Nyawa tersisa: <b>${S.lives}</b> ❤️<br>Skor total: <b style="font-size:2rem;color:#e8590c">${sc}</b> / 100</p>`;
+$('#cN').textContent=S.name;$('#cK').textContent=S.cls;$('#cS').textContent=sc+' / 100';$('#cD').textContent=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+$('#cert').classList.remove('hide');$('#pr').classList.remove('hide')}
+function confetti(){for(let i=0;i<50;i++){const c=document.createElement('div');c.className='conf';c.textContent='🎊⭐🎉✨'[i%4];c.style.left=Math.random()*100+'vw';c.style.animationDuration=2+Math.random()*3+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),5200)}}
+$('#go').onclick=()=>{const n=$('#nm').value.trim(),c=$('#kl').value.trim();if(!n||!c){$('#err').textContent='Isi nama dan kelas dulu ya 😊';return}ac().resume();S={name:n,cls:c};startGame()};
+$('#again').onclick=()=>{ac().resume();startGame()};
+$('#pr').onclick=()=>window.print();
+addEventListener('resize',()=>S&&S.pos!=null&&place(S.pos));
+</script></body></html>
